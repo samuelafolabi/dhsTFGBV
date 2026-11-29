@@ -1,0 +1,5 @@
+^data-raw$
+^docs$
+^LICENSE\.md$
+^\.Rproj\.user$
+^README\.Rmd$

@@ -1,0 +1,30 @@
+# R
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Compiled
+*.o
+*.so
+*.dll
+
+# Build artefacts
+inst/doc
+/doc/
+/Meta/
+..Rcheck/
+*.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db
+
+# DHS microdata must never be committed (data-use agreement)
+*.dta
+*.sav
+*.zip
+
+# knitr scratch output
+figure/

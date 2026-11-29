@@ -1,0 +1,39 @@
+Package: dhsTFGBV
+Title: Harmonize and Analyse Technology-Facilitated Gender-Based Violence Items in Demographic and Health Surveys
+Version: 0.1.0
+Authors@R:
+    person("Samuel Timileyin", "Afolabi",
+           email = "samuelafolabimails@gmail.com",
+           role = c("aut", "cre"))
+Description: Tools to read the technology-facilitated gender-based violence
+    (TFGBV) items from Demographic and Health Survey (DHS) individual (women's)
+    recode files, harmonise them across surveys that use different variable
+    names and structures (for example the 2025-26 Kenya Mini DHS 'stv07'/'stv09'
+    form-by-perpetrator items and the 2024 Nigeria DHS 'SD21' items) into a
+    common set of domains, and fit survey-weighted latent class models. All
+    processing is local, so microdata never leave the user's machine, in keeping
+    with the DHS Program data-use agreement. A small synthetic dataset is bundled
+    so the full pipeline can be run without DHS credentials.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends:
+    R (>= 4.2)
+Imports:
+    haven,
+    survey,
+    poLCA,
+    ggplot2,
+    tidyr,
+    dplyr,
+    rlang
+Suggests:
+    glca,
+    shiny,
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+LazyData: true
+RoxygenNote: 7.3.3
+URL: https://github.com/afolabiCovenda/dhsTFGBV
+BugReports: https://github.com/afolabiCovenda/dhsTFGBV/issues

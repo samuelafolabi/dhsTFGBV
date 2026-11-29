@@ -1,0 +1,197 @@
+---
+title: "Harmonizing and modelling TFGBV across DHS surveys"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Harmonizing and modelling TFGBV across DHS surveys}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 6.5,
+  fig.height = 4
+)
+set.seed(1)
+```
+
+## What this package is for
+
+An increasing number of Demographic and Health Surveys (DHS) ask women about
+**technology-facilitated gender-based violence (TFGBV)**. Unfortunately, no two
+surveys code these items the same way: the 2025-26 Kenya Mini DHS records TFGBV
+form-by-perpetrator (`stv07*` for the current/most-recent partner, `stv09*` for
+non-partners, plus `d101*` digital-control items), whereas the 2024 Nigeria DHS
+records four any-perpetrator forms (`sd21a`-`sd21d`) and a separate perpetrator
+roster. Comparing or pooling across surveys therefore requires careful,
+reproducible harmonization.
+
+`dhsTFGBV` provides that. It reads the TFGBV items from a women's recode,
+harmonizes them onto a shared **canonical domain vocabulary**, and fits
+survey latent class models, all **locally** so that microdata never leave your
+machine, in keeping with the DHS Program data-use agreement.
+
+```{r lib}
+library(dhsTFGBV)
+```
+
+This vignette runs entirely on the bundled **synthetic** dataset, so it needs no
+DHS credentials. The synthetic data mimic a Kenya-style women's recode drawn
+from a known three-class structure; they are simulated and carry no substantive
+meaning.
+
+## The canonical domain vocabulary
+
+Every survey preset maps its own variables onto the same set of domain keys, by
+meaning rather than by variable name. This shared vocabulary is what makes
+cross-country work possible.
+
+```{r vocab}
+tfgbv_domain_dictionary()
+```
+
+## A single survey, end to end
+
+### Load
+
+`load_dhs_tfgbv()` reads only the columns a preset needs. Here we pass the
+bundled data frame directly instead of a file path.
+
+```{r load}
+data(tfgbv_synthetic)
+ke <- load_dhs_tfgbv(tfgbv_synthetic, country_preset = "KE_2025")
+dim(ke)
+```
+
+### Harmonize
+
+`harmonize_tfgbv()` collapses the survey's items into binary domain indicators.
+A woman is coded 1 on a domain if she reports any contributing item, 0 if she
+reports none, and `NA` if all are missing. By default it also restricts to the
+module **subsample** (women with a positive survey weight).
+
+```{r harmonize}
+h <- harmonize_tfgbv(ke, country_preset = "KE_2025")
+h
+```
+
+The Kenya preset declares its full nine-domain set, so the synthetic survey is
+analysed in full, not trimmed to some lowest common denominator.
+
+### Fit latent class models
+
+`fit_tfgbv_lca()` enumerates a range of class solutions and reports fit
+statistics. (We use a small number of random starts here to keep the vignette
+quick; raise `nrep` for a real analysis.)
+
+```{r fit}
+fits <- fit_tfgbv_lca(h, classes = 1:4, nrep = 5, seed = 1)
+fits$fit
+```
+
+Choose the number of classes on the balance of BIC, class size, entropy, and
+interpretability, not on any single index.
+
+### Plot the class profiles
+
+```{r plot}
+best_k <- fits$fit$classes[which.min(fits$fit$BIC)]
+plot_tfgbv_profiles(fits, k = best_k)
+```
+
+An interactive version of this whole pipeline is available with
+`run_tfgbv_app()`.
+
+## Missing data and the module subsample
+
+Some items are asked only of ever-partnered women (for example the
+`monitoring_control` items), so they are missing by design for never-partnered
+women. Two arguments control how this is handled.
+
+- `subsample = TRUE` (default) keeps only women actually administered the module
+  (positive survey weight). On a real Kenya recode this reproduces the published
+  analytic sample.
+- `na_to_zero` recodes structurally missing domains to 0 ("not experienced"),
+  rather than letting `fit_tfgbv_lca()` drop those women by listwise deletion.
+  It runs *after* the subsample filter, so non-respondents are never coerced to
+  0.
+
+```{r namissing}
+h_zero <- harmonize_tfgbv(
+  ke, country_preset = "KE_2025",
+  na_to_zero = "monitoring_control"
+)
+# No remaining missingness on the recoded domain:
+sum(is.na(h_zero$monitoring_control))
+```
+
+## Comparing surveys
+
+A domain can only be compared across surveys that all measured it.
+`shared_tfgbv_domains()` returns that intersection; it needs only the preset
+names, no data.
+
+```{r shared}
+shared_tfgbv_domains("KE_2025", "NG_2024")
+```
+
+Kenya and Nigeria share three domains. (Nigeria's `humiliation` has no clean
+Kenya counterpart, and Kenya's `monitoring_control`, `hacking`, `doxxing`, etc.
+are not measured in Nigeria.) To analyse a single survey restricted to that
+comparison panel, pass `restrict_to`:
+
+```{r restrict}
+h_shared <- harmonize_tfgbv(
+  ke, country_preset = "KE_2025",
+  restrict_to = shared_tfgbv_domains("KE_2025", "NG_2024")
+)
+attr(h_shared, "tfgbv_domains")
+```
+
+With two real recodes in hand, `compare_tfgbv()` produces a side-by-side table
+of weighted prevalence on the shared panel:
+
+```{r compare, eval = FALSE}
+compare_tfgbv(
+  datasets = list("Kenya 2025"   = "KEIR91FL.DTA",
+                  "Nigeria 2024" = "NGIR8BFL.DTA"),
+  presets  = c("KE_2025", "NG_2024")
+)
+```
+
+## Adding a new country
+
+Any DHS survey with a TFGBV module can be added by writing a preset that maps
+its variables to the canonical keys. Add a new key to
+`tfgbv_domains_canonical` first only if the survey measures something genuinely
+new. For a one-off analysis, pass the preset inline as `var_map`:
+
+```{r custom, eval = FALSE}
+my_preset <- list(
+  label = "Example 2027 DHS",
+  domains = list(
+    humiliation       = "sv01",
+    threats           = "sv02",
+    image_based_abuse = c("sv03a", "sv03b")
+  ),
+  coding = "dhs_dv",
+  weight = c("d005", "v005"),
+  psu    = "v021",
+  strata = c("v022", "v023"),
+  survey_only = character(0)
+)
+
+d  <- load_dhs_tfgbv("XXIR01FL.DTA", country_preset = "custom", var_map = my_preset)
+hh <- harmonize_tfgbv(d, country_preset = "custom", var_map = my_preset)
+```
+
+Domain keys are validated against the canonical vocabulary, so a typo or an
+unshareable ad hoc name is flagged with a warning.
+
+## Reproducibility
+
+```{r session}
+sessionInfo()
+```
