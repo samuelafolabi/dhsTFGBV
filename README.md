@@ -33,7 +33,7 @@ simulated data and must not be interpreted as DHS results.
 
 ```r
 # install.packages("remotes")
-remotes::install_github("afolabiCovenda/dhsTFGBV")
+remotes::install_github("samuelafolabi/dhsTFGBV")
 ```
 
 The modelling functions require `poLCA` and `survey`; the optional app requires

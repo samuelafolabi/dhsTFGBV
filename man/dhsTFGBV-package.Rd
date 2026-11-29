@@ -38,8 +38,8 @@ agreement.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/afolabiCovenda/dhsTFGBV}
-  \item Report bugs at \url{https://github.com/afolabiCovenda/dhsTFGBV/issues}
+  \item \url{https://github.com/samuelafolabi/dhsTFGBV}
+  \item Report bugs at \url{https://github.com/samuelafolabi/dhsTFGBV/issues}
 }
 
 }
