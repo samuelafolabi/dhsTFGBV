@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use dhsTFGBV, please cite it as below."
+title: "dhsTFGBV: Harmonize and Analyse Technology-Facilitated Gender-Based Violence Items in Demographic and Health Surveys"
+type: software
+authors:
+  - family-names: Afolabi
+    given-names: Samuel Timileyin
+    affiliation: "Department of Community Medicine, Ahmadu Bello University, Zaria, Nigeria"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/samuelafolabi/dhsTFGBV"
+keywords:
+  - technology-facilitated gender-based violence
+  - Demographic and Health Surveys
+  - data harmonization
+  - latent class analysis
+  - R package

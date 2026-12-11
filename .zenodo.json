@@ -1,0 +1,21 @@
+{
+  "title": "dhsTFGBV: Harmonize and Analyse Technology-Facilitated Gender-Based Violence Items in Demographic and Health Surveys",
+  "description": "<p>dhsTFGBV is an R package that reads, harmonizes and models the technology-facilitated gender-based violence (TFGBV) items collected in Demographic and Health Survey (DHS) women's recode files. Survey presets map each survey's items onto a canonical vocabulary of ten TFGBV domains, so that surveys can be compared on the domains they share. The package fits latent class models with survey-weighted class prevalence, plots class profiles and includes a local Shiny app. All processing runs locally; DHS microdata are not included and must be obtained from The DHS Program.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Afolabi, Samuel Timileyin",
+      "affiliation": "Department of Community Medicine, Ahmadu Bello University, Zaria, Nigeria"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "technology-facilitated gender-based violence",
+    "Demographic and Health Surveys",
+    "data harmonization",
+    "latent class analysis",
+    "survey data",
+    "R package"
+  ],
+  "language": "eng"
+}

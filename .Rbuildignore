@@ -3,3 +3,5 @@
 ^LICENSE\.md$
 ^\.Rproj\.user$
 ^README\.Rmd$
+^\.zenodo\.json$
+^CITATION\.cff$
