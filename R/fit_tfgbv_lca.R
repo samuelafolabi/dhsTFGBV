@@ -25,7 +25,8 @@
 #' @param blrt Logical; if \code{TRUE} and \code{glca} is installed, also
 #'   compute a bootstrap LRT for class enumeration. Default \code{FALSE}.
 #' @param nboot Bootstrap samples for the BLRT (default 100).
-#' @param seed Optional integer seed for reproducible starts/bootstrap.
+#' @param seed Optional integer seed for reproducible starts/bootstrap. The
+#'   caller's random-number state is restored when the function returns.
 #'
 #' @return A list of class \code{tfgbv_lca} with elements:
 #'   \describe{
@@ -66,7 +67,18 @@ fit_tfgbv_lca <- function(data,
   if (!requireNamespace("poLCA", quietly = TRUE)) {
     stop("fit_tfgbv_lca() requires the 'poLCA' package.", call. = FALSE)
   }
-  if (!is.null(seed)) set.seed(seed)
+  if (!is.null(seed)) {
+    # Restore the caller's random-number state on exit, so that supplying
+    # `seed` does not change the user's global RNG stream.
+    if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+      old_seed <- get(".Random.seed", envir = globalenv(), inherits = FALSE)
+      on.exit(assign(".Random.seed", old_seed, envir = globalenv()), add = TRUE)
+    } else {
+      on.exit(if (exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+        rm(".Random.seed", envir = globalenv()), add = TRUE)
+    }
+    set.seed(seed)
+  }
 
   domains <- attr(data, "tfgbv_domains")
   if (is.null(domains)) {

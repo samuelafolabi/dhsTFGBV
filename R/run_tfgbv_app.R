@@ -19,8 +19,8 @@
 #' never transmits the loaded file.
 #'
 #' @examples
-#' \dontrun{
-#' run_tfgbv_app()
+#' if (interactive()) {
+#'   run_tfgbv_app()
 #' }
 #' @export
 run_tfgbv_app <- function(launch.browser = TRUE, ...) {

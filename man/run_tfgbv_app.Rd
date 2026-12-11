@@ -29,7 +29,7 @@ or sending it to third parties, the app is designed to be run locally and
 never transmits the loaded file.
 }
 \examples{
-\dontrun{
-run_tfgbv_app()
+if (interactive()) {
+  run_tfgbv_app()
 }
 }

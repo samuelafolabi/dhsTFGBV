@@ -122,3 +122,12 @@ test_that("survey-only rates are survey-weighted and report their base", {
   expect_equal(so$n_answered, 3)
   expect_equal(so$prevalence, 0.6)   # 3 / (3 + 1 + 1); unweighted would be 1/3
 })
+
+test_that("fit_tfgbv_lca(seed = ) leaves the caller's RNG state untouched", {
+  h <- harmonize_tfgbv(tfgbv_synthetic, country_preset = "KE_2025")
+  set.seed(99); before <- .Random.seed
+  f1 <- fit_tfgbv_lca(h, classes = 1:2, nrep = 1, seed = 1)
+  expect_identical(.Random.seed, before)
+  f2 <- fit_tfgbv_lca(h, classes = 1:2, nrep = 1, seed = 1)
+  expect_equal(f1$fit, f2$fit)
+})

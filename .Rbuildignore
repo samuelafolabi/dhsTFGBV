@@ -6,3 +6,4 @@
 ^\.zenodo\.json$
 ^CITATION\.cff$
 ^Rplots\.pdf$
+^cran-comments\.md$

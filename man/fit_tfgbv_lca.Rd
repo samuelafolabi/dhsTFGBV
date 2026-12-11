@@ -38,7 +38,8 @@ compute a bootstrap LRT for class enumeration. Default \code{FALSE}.}
 
 \item{nboot}{Bootstrap samples for the BLRT (default 100).}
 
-\item{seed}{Optional integer seed for reproducible starts/bootstrap.}
+\item{seed}{Optional integer seed for reproducible starts/bootstrap. The
+caller's random-number state is restored when the function returns.}
 }
 \value{
 A list of class \code{tfgbv_lca} with elements:

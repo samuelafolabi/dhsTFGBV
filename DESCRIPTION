@@ -1,6 +1,6 @@
 Package: dhsTFGBV
-Title: Harmonize and Analyse Technology-Facilitated Gender-Based Violence Items in Demographic and Health Surveys
-Version: 0.1.0
+Title: Harmonizing Technology-Facilitated Gender-Based Violence in DHS
+Version: 0.1.1
 Authors@R:
     person("Samuel Timileyin", "Afolabi",
            email = "samuelafolabimails@gmail.com",
@@ -10,7 +10,9 @@ Description: Tools to read the technology-facilitated gender-based violence
     recode files, harmonise them across surveys that use different variable
     names and structures (for example the 2025-26 Kenya Mini DHS 'stv07'/'stv09'
     form-by-perpetrator items and the 2024 Nigeria DHS 'SD21' items) into a
-    common set of domains, and fit survey-weighted latent class models. All
+    common set of domains, and fit latent class models (Collins and Lanza
+    (2010) <doi:10.1002/9780470567333>) using 'poLCA' (Linzer and Lewis (2011)
+    <doi:10.18637/jss.v042.i10>), with survey-weighted class prevalences. All
     processing is local, so microdata never leave the user's machine, in keeping
     with the DHS Program data-use agreement. A small synthetic dataset is bundled
     so the full pipeline can be run without DHS credentials.
