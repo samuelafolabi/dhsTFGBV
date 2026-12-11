@@ -7,6 +7,15 @@ authors:
     given-names: Samuel Timileyin
     affiliation: "Department of Community Medicine, Ahmadu Bello University, Zaria, Nigeria"
 version: 0.1.0
+doi: "10.5281/zenodo.25105651"
+date-released: "2026-12-11"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25105650"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25105651"
+    description: "Version 0.1.0"
 license: MIT
 repository-code: "https://github.com/samuelafolabi/dhsTFGBV"
 keywords:

@@ -1,6 +1,7 @@
 # dhsTFGBV
 
 <!-- badges: start -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105650.svg)](https://doi.org/10.5281/zenodo.25105650)
 <!-- badges: end -->
 
 **dhsTFGBV** reads, harmonizes, and models the technology-facilitated
@@ -163,8 +164,15 @@ package. No modelling code changes are needed.
 
 ## Citation
 
-If you use `dhsTFGBV`, please cite the software note (in preparation) and the
-parent study of the Kenya TFGBV perpetrator typology.
+If you use `dhsTFGBV`, please cite the archived software:
+
+> Afolabi ST. dhsTFGBV: Harmonize and Analyse Technology-Facilitated
+> Gender-Based Violence Items in Demographic and Health Surveys. Version 0.1.0.
+> Zenodo; 2026. https://doi.org/10.5281/zenodo.25105651
+
+The DOI above is for version 0.1.0. To cite whichever version is latest, use the
+all-versions DOI https://doi.org/10.5281/zenodo.25105650. A software note describing the package is
+in preparation.
 
 ## License
 
