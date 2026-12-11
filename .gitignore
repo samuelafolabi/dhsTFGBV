@@ -28,3 +28,6 @@ Thumbs.db
 
 # knitr scratch output
 figure/
+
+# Stray graphics output
+Rplots.pdf

@@ -39,8 +39,8 @@ The output is a \code{ggplot} object, so it can be themed or saved further.
 \examples{
 data(tfgbv_synthetic)
 h <- harmonize_tfgbv(tfgbv_synthetic, country_preset = "KE_2025")
-fits <- fit_tfgbv_lca(h, classes = 1:4, nrep = 5, seed = 1)
-plot_tfgbv_profiles(fits, k = 4)
+fits <- fit_tfgbv_lca(h, classes = 1:3, nrep = 1, seed = 1)
+plot_tfgbv_profiles(fits, k = 3)
 }
 \seealso{
 \code{\link{fit_tfgbv_lca}}

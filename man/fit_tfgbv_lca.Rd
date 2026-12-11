@@ -74,7 +74,7 @@ interpretability, class size, and entropy, not on any single index.
 \examples{
 data(tfgbv_synthetic)
 h <- harmonize_tfgbv(tfgbv_synthetic, country_preset = "KE_2025")
-fits <- fit_tfgbv_lca(h, classes = 1:4, nrep = 5, seed = 1)
+fits <- fit_tfgbv_lca(h, classes = 1:3, nrep = 1, seed = 1)
 fits$fit
 }
 \seealso{
