@@ -56,7 +56,11 @@ A data frame with one binary column per harmonized domain, plus
   \code{.weight}, \code{.psu}, and \code{.strata} design columns. Attributes:
   \code{"tfgbv_domains"} (the domain names), \code{"tfgbv_preset"}, and
   \code{"tfgbv_survey_only"} (a data frame summarising reported-but-excluded
-  survey-specific items, if any).
+  survey-specific items, if any: \code{item}; \code{n_answered}, the number
+  of women with a non-missing answer; \code{prevalence}, the survey-weighted
+  share reporting the item among those women; and a \code{note}). The
+  denominator is women who answered, which can differ from a survey report
+  that counts women not asked the item as "no".
 }
 \description{
 Collapses a survey's technology-facilitated gender-based violence (TFGBV)

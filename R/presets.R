@@ -57,6 +57,12 @@ tfgbv_presets <- list(
   ## Mappings verified against the KEIR91FL variable labels. Partner items
   ## (stv07*) and non-partner items (stv09*) are OR-ed into any-perpetrator
   ## domains; note the item ORDER differs between the two blocks.
+  ## stv08 is a single combined question about any PREVIOUS husband/partner
+  ## (shared sexual images OR personal information OR spread false information
+  ## OR gained access to devices). It spans four domains at once, so it cannot be
+  ## assigned to any one of them; it is kept as a survey-only item (read and
+  ## reported, never pooled). The KMDHS report tabulates it separately as
+  ## "TFGBV from previous partner" (Table 14.2).
   KE_2025 = list(
     label = "Kenya 2025-26 Mini DHS (women's recode)",
     domains = list(
@@ -74,7 +80,7 @@ tfgbv_presets <- list(
     weight = c("d005", "v005"),
     psu    = "v021",
     strata = c("v022", "v023"),
-    survey_only = character(0)
+    survey_only = c("stv08")
   ),
 
   ## ---- Nigeria 2024 DHS (NGIR8B) -----------------------------------------

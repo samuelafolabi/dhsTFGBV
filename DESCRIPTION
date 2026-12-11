@@ -20,13 +20,12 @@ Depends:
     R (>= 4.2)
 Imports:
     haven,
-    survey,
     poLCA,
     ggplot2,
-    tidyr,
     dplyr,
     rlang
 Suggests:
+    survey,
     glca,
     shiny,
     testthat (>= 3.0.0),

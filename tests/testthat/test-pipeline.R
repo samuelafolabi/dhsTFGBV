@@ -105,3 +105,20 @@ test_that("plot_tfgbv_profiles returns a ggplot", {
   p <- plot_tfgbv_profiles(fits, k = 3)
   expect_s3_class(p, "ggplot")
 })
+
+test_that("Kenya previous-partner item is survey-only, never pooled into a domain", {
+  ke <- tfgbv_presets$KE_2025
+  expect_true("stv08" %in% ke$survey_only)
+  expect_false("stv08" %in% unlist(ke$domains, use.names = FALSE))
+})
+
+test_that("survey-only rates are survey-weighted and report their base", {
+  df <- data.frame(a1 = c(0, 1, 0, 0), so1 = c(1, 0, 0, NA),
+                   d005 = c(3e6, 1e6, 1e6, 1e6), v021 = 1:4, v022 = 1)
+  p <- list(domains = list(threats = "a1"), coding = "dhs_dv",
+            weight = "d005", psu = "v021", strata = "v022", survey_only = "so1")
+  h <- harmonize_tfgbv(df, country_preset = "custom", var_map = p)
+  so <- attr(h, "tfgbv_survey_only")
+  expect_equal(so$n_answered, 3)
+  expect_equal(so$prevalence, 0.6)   # 3 / (3 + 1 + 1); unweighted would be 1/3
+})

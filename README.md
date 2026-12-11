@@ -36,7 +36,9 @@ simulated data and must not be interpreted as DHS results.
 remotes::install_github("samuelafolabi/dhsTFGBV")
 ```
 
-The modelling functions require `poLCA` and `survey`; the optional app requires
+The modelling functions require `poLCA`. Harmonized data carry the survey
+design columns (`.weight`, `.psu`, `.strata`), so they can be passed to the
+`survey` package for design-based standard errors. The optional app requires
 `shiny`. Multigroup / bootstrap-LRT class enumeration uses `glca` when it is
 installed.
 
@@ -104,6 +106,14 @@ comparison uses only the three they share (`image_based_abuse`, `threats`,
 pooled by default. The perpetrator-resolved detail in the Kenya module likewise
 has no counterpart in Nigeria, so a perpetrator typology cannot be reproduced
 there.
+
+Kenya's `stv08` asks, in one question, whether any *previous* partner shared
+sexual images, shared personal information, spread false information or gained
+access to devices. Because it spans four domains it is not pooled into any of
+them; the preset keeps it as a survey-only item, read and reported by
+`harmonize_tfgbv()` but excluded from the domain panel. Domain prevalences from
+the two presets match the national figures in the Kenya Mini DHS report
+(Table 14.2) and the Nigeria DHS report (Table 17.19).
 
 ### Comparing surveys
 

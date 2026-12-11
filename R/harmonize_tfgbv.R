@@ -46,7 +46,11 @@
 #'   \code{.weight}, \code{.psu}, and \code{.strata} design columns. Attributes:
 #'   \code{"tfgbv_domains"} (the domain names), \code{"tfgbv_preset"}, and
 #'   \code{"tfgbv_survey_only"} (a data frame summarising reported-but-excluded
-#'   survey-specific items, if any).
+#'   survey-specific items, if any: \code{item}; \code{n_answered}, the number
+#'   of women with a non-missing answer; \code{prevalence}, the survey-weighted
+#'   share reporting the item among those women; and a \code{note}). The
+#'   denominator is women who answered, which can differ from a survey report
+#'   that counts women not asked the item as "no".
 #'
 #' @examples
 #' data(tfgbv_synthetic)
@@ -142,19 +146,24 @@ harmonize_tfgbv <- function(data,
   res$.psu    <- .pick_first(data, preset$psu)
   res$.strata <- .pick_first(data, preset$strata)
 
-  # Summarise reported-but-excluded survey-only items.
+  # Summarise reported-but-excluded survey-only items: survey-weighted share
+  # among women who answered, with the number who answered as the base.
   so <- intersect(preset$survey_only, names(data))
   survey_only_tbl <- NULL
   if (length(so)) {
-    rates <- vapply(so, function(v) {
-      cv <- code_fn(data[[v]]); mean(cv, na.rm = TRUE)
-    }, numeric(1))
-    survey_only_tbl <- data.frame(
-      item = so,
-      prevalence = round(rates, 4),
-      note = "survey-specific; excluded from shared panel",
-      row.names = NULL, stringsAsFactors = FALSE
-    )
+    w_all <- res$.weight
+    survey_only_tbl <- do.call(rbind, lapply(so, function(v) {
+      cv <- code_fn(data[[v]])
+      ok <- !is.na(cv) & !is.na(w_all)
+      data.frame(
+        item = v,
+        n_answered = sum(ok),
+        prevalence = if (any(ok)) round(.wmean(cv[ok], w_all[ok]), 4) else NA_real_,
+        note = "weighted, among women who answered; excluded from domains",
+        stringsAsFactors = FALSE
+      )
+    }))
+    rownames(survey_only_tbl) <- NULL
   }
 
   if (isTRUE(drop_all_missing)) {
@@ -168,6 +177,9 @@ harmonize_tfgbv <- function(data,
   class(res) <- c("tfgbv_harmonized", "data.frame")
   res
 }
+
+#' @keywords internal
+.wmean <- function(x, w) sum(x * w) / sum(w)
 
 #' @keywords internal
 .pick_weight <- function(data, candidates) {
@@ -200,7 +212,12 @@ print.tfgbv_harmonized <- function(x, ...) {
   cat("<tfgbv_harmonized>\n")
   cat("Survey:", preset$label, "\n")
   cat("Rows:", nrow(x), "  Domains:", length(dom), "\n")
-  prev <- round(colMeans(x[, dom, drop = FALSE], na.rm = TRUE), 3)
+  w <- if (".weight" %in% names(x)) x$.weight else rep(1, nrow(x))
+  prev <- vapply(dom, function(d) {
+    ok <- !is.na(x[[d]]) & !is.na(w)
+    if (any(ok)) round(.wmean(x[[d]][ok], w[ok]), 3) else NA_real_
+  }, numeric(1))
+  cat("Weighted domain prevalence:\n")
   print(data.frame(domain = dom, prevalence = prev, row.names = NULL))
   so <- attr(x, "tfgbv_survey_only")
   if (!is.null(so)) {
